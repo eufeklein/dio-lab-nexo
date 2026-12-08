@@ -1,55 +1,19 @@
-# Base de Conhecimento
+# 2. Base de conhecimento
 
-## Dados Utilizados
+O protótipo usa os arquivos do Lab, copiados para `data/` sem alterar os originais anexados.
 
-Descreva se usou os arquivos da pasta `data`, por exemplo:
+| Arquivo | Campos usados | Uso | Limites |
+|---|---|---|---|
+| `transacoes.csv` | data, descrição, categoria, valor, tipo | Totais do painel e consultas sobre registros | 10 lançamentos em outubro de 2025; uma única competência |
+| `perfil_investidor.json` | perfil, objetivo, reserva, aceitação de risco, metas | Contexto demonstrativo e progresso da reserva | Perfil fictício; prazo da reserva registrado como junho de 2026 |
+| `produtos_financeiros.json` | nome, categoria, risco, rentabilidade, aporte mínimo | Catálogo para explicar que há opções de tipos diferentes | Rentabilidades são exemplos do arquivo e não foram verificadas como atuais |
+| `historico_atendimento.csv` | data, canal, tema, resumo, resolvido | Consulta de assuntos já tratados no exemplo | Não comprova situação atual do cliente |
 
-| Arquivo | Formato | Utilização no Agente |
-|---------|---------|---------------------|
-| `historico_atendimento.csv` | CSV | Contextualizar interações anteriores |
-| `perfil_investidor.json` | JSON | Personalizar recomendações |
-| `produtos_financeiros.json` | JSON | Sugerir produtos adequados ao perfil |
-| `transacoes.csv` | CSV | Analisar padrão de gastos do cliente |
+## Regras de interpretação
 
-> [!TIP]
-> **Quer um dataset mais robusto?** Você pode utilizar datasets públicos do [Hugging Face](https://huggingface.co/datasets) relacionados a finanças, desde que sejam adequados ao contexto do desafio.
-
----
-
-## Adaptações nos Dados
-
-> Você modificou ou expandiu os dados mockados? Descreva aqui.
-
-[Sua descrição aqui]
-
----
-
-## Estratégia de Integração
-
-### Como os dados são carregados?
-> Descreva como seu agente acessa a base de conhecimento.
-
-[ex: Os JSON/CSV são carregados no início da sessão e incluídos no contexto do prompt]
-
-### Como os dados são usados no prompt?
-> Os dados vão no system prompt? São consultados dinamicamente?
-
-[Sua descrição aqui]
-
----
-
-## Exemplo de Contexto Montado
-
-> Mostre um exemplo de como os dados são formatados para o agente.
-
-```
-Dados do Cliente:
-- Nome: João Silva
-- Perfil: Moderado
-- Saldo disponível: R$ 5.000
-
-Últimas transações:
-- 01/11: Supermercado - R$ 450
-- 03/11: Streaming - R$ 55
-...
-```
+- Valores monetários do CSV são números decimais em reais.
+- Apenas linhas com `tipo=saida` entram nos gastos; apenas `tipo=entrada` entra nas receitas.
+- Categorias seguem os rótulos cadastrados no CSV.
+- Não estimar saldo bancário: o patrimônio informado no JSON é apresentado como patrimônio informado, não como saldo disponível.
+- Não inferir progresso de metas sem saldo informado para elas.
+- O catálogo não é uma cotação de mercado e seus percentuais não podem ser apresentados como atuais.
