@@ -1,6 +1,6 @@
 # 4. Avaliação e métricas
 
-## Plano de avaliação
+## Plano de avaliação inicial
 
 A avaliação prevista é manual, com um roteiro de perguntas e revisão de respostas do modelo local e do fallback. Este projeto não traz resultados de benchmark medidos: registre a data, modelo, perguntas, respostas e revisão antes de afirmar uma pontuação.
 
