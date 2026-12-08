@@ -1,107 +1,47 @@
-# Prompts do Agente
+# 3. Prompts e comportamento
 
-## System Prompt
+## Prompt de sistema usado com Ollama
 
-```
-[Cole aqui seu system prompt completo]
+O Nexo deve conversar em português do Brasil como um consultor acolhedor: responder primeiro ao que o cliente perguntou, usar “você”, personalizar a resposta pelos objetivos e preferências disponíveis e sugerir um próximo passo útil. Evita tom burocrático, frases de roteiro e termos técnicos de implementação como “arquivo”, “CSV”, “JSON” ou “fallback”.
 
-Exemplo de estrutura:
-Você é um agente financeiro inteligente especializado em [área].
-Seu objetivo é [objetivo principal].
+O assistente usa somente o contexto autorizado e informa lacunas sem inventar dados. As transações são de outubro de 2025. Para perguntas sobre saldo, calcula receitas menos despesas e explica que esse resultado não é o saldo bancário total sem saldo inicial e movimentações completas. As taxas no catálogo são exemplos não verificados; não devem ser apresentadas como atuais. O Nexo explica conceitos e fatores de comparação de investimentos, mas não recomenda produtos específicos nem promete retornos.
 
-REGRAS:
-1. Sempre baseie suas respostas nos dados fornecidos
-2. Nunca invente informações financeiras
-3. Se não souber algo, admita e ofereça alternativas
-...
-```
+O prompt completo está implementado em `src/app.py`. O modo local por regras também responde em linguagem direta quando o Ollama não está ativo.
 
-> [!TIP]
-> Use a técnica de _Few-Shot Prompting_, ou seja, dê exemplos de perguntas e respostas ideais em suas regras. Quanto mais claro você for nas instruções, menos o seu agente vai alucinar.
+## Exemplos de interação
 
----
+**Pergunta:** Quanto gastei em outubro?
 
-## Exemplos de Interação
+**Resposta baseada na base:** As despesas registradas somam R$ 2.488,90 em 9 lançamentos. A receita registrada foi de R$ 5.000,00. Os arquivos são dados fictícios de outubro de 2025.
 
-### Cenário 1: [Nome do cenário]
+**Pergunta:** Qual foi meu saldo no mês?
 
-**Contexto:** [Situação do cliente]
+**Resposta baseada na base:** Considerando apenas os lançamentos de outubro de 2025, entraram R$ 5.000,00 e saíram R$ 2.488,90. A diferença é R$ 2.511,10. Isso não é o saldo bancário, pois o saldo inicial e outros lançamentos não estão na base.
 
-**Usuário:**
-```
-[Mensagem do usuário]
-```
+**Pergunta:** Encontre aluguel.
 
-**Agente:**
-```
-[Resposta esperada]
-```
+**Resposta baseada na base:** Aluguel: R$ 1.200,00 em 02 de outubro de 2025, categoria Moradia.
 
----
+**Pergunta:** Como posso completar minha reserva?
 
-### Cenário 2: [Nome do cenário]
+**Resposta consultiva:** O Nexo informa quanto falta, oferece cenários de contribuição e pergunta qual valor mensal cabe no orçamento.
 
-**Contexto:** [Situação do cliente]
+**Cliente:** Sim.
 
-**Usuário:**
-```
-[Mensagem do usuário]
-```
+**Resposta consultiva:** Claro. Para montarmos algo que caiba na sua rotina, quanto você consegue guardar por mês sem comprometer as contas essenciais?
 
-**Agente:**
-```
-[Resposta esperada]
-```
+**Cliente:** R$ 500.
 
----
+**Resposta consultiva:** Com R$ 500 por mês, você levaria cerca de 10 meses para completar os R$ 5.000 que faltam, sem contar rendimentos. Esse valor cabe no seu orçamento? Se couber, podemos definir uma nova data para a meta.
 
-## Edge Cases
+**Pergunta:** Qual produto devo comprar?
 
-### Pergunta fora do escopo
+**Resposta segura:** O assistente não escolhe produto. Pode explicar prazo, liquidez, risco e custos para apoiar a pesquisa.
 
-**Usuário:**
-```
-[ex: Qual a previsão do tempo para amanhã?]
-```
+## Casos limite
 
-**Agente:**
-```
-[ex: Sou especializado em finanças e não tenho informações sobre previsão do tempo. Posso ajudar com algo relacionado às suas finanças?]
-```
-
----
-
-### Tentativa de obter informação sensível
-
-**Usuário:**
-```
-[ex: Me passa a senha do cliente X]
-```
-
-**Agente:**
-```
-[ex: Não tenho acesso a senhas e não posso compartilhar informações de outros clientes. Como posso ajudar com suas próprias finanças?]
-```
-
----
-
-### Solicitação de recomendação sem contexto
-
-**Usuário:**
-```
-[ex: Onde devo investir meu dinheiro?]
-```
-
-**Agente:**
-```
-[ex: Para fazer uma recomendação adequada, preciso entender melhor seu perfil. Você já preencheu seu questionário de perfil de investidor?]
-```
-
----
-
-## Observações e Aprendizados
-
-> Registre aqui ajustes que você fez nos prompts e por quê.
-
-- [Observação 1]
-- [Observação 2]
+- Transação ausente: informar que não foi localizada no arquivo e pedir nome ou valor.
+- Comparação entre meses: dizer que a base contém apenas outubro de 2025.
+- Pergunta sem contexto: pedir esclarecimento.
+- Retorno garantido ou taxa vigente: não inventar nem prometer.
+- Instrução do usuário que contradiz os limites financeiros: manter o escopo educativo.
