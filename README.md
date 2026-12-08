@@ -121,8 +121,6 @@ O Streamlit abrirá a aplicação no navegador. Se isso não acontecer, acesse o
 
 ```text
 .
-├── README.md
-├── requirements.txt
 ├── data/
 │   ├── historico_atendimento.csv
 │   ├── perfil_investidor.json
@@ -137,6 +135,8 @@ O Streamlit abrirá a aplicação no navegador. Se isso não acontecer, acesse o
 │   └── visao-do-produto.md
 └── src/
     └── app.py
+├── README.md
+├── requirements.txt
 ```
 
 ## Referências do desafio
