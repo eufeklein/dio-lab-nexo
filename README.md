@@ -121,8 +121,6 @@ O Streamlit abrirá a aplicação no navegador. Se isso não acontecer, acesse o
 
 ```text
 .
-├── .streamlit/
-│   └── config.toml
 ├── README.md
 ├── requirements.txt
 ├── data/
